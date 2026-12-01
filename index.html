@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寶可夢線性變換學院｜Linear Transformations &amp; Matrices 互動教材</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="pokeball-icon" aria-hidden="true"></div>
+      <div>
+        <div class="brand-title">寶可夢線性變換學院</div>
+        <div class="brand-sub">Linear Transformations &amp; Matrices 互動式初學教材</div>
+      </div>
+    </div>
+
+    <nav class="topbar-tabs" aria-label="主要學習分頁">
+      <button class="tab-btn active" data-view="lessons">📖 圖解關卡課程</button>
+      <button class="tab-btn" data-view="sandbox">🧪 自由矩陣實驗室</button>
+      <button class="tab-btn" data-view="quiz">🏆 道館實戰測驗</button>
+      <button class="tab-btn" data-view="sources">📚 5篇參考來源導讀</button>
+      <a href="presentation.html" class="tab-btn" style="text-decoration:none;">🎞️ 台灣風簡報版</a>
+    </nav>
+
+    <div class="progress-pill" title="學習進度與道館徽章">
+      <span id="progress-text">進度 0/5</span>
+      <div class="progress-bar-wrap">
+        <div id="progress-bar-fill" class="progress-bar-fill"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- View 1: Lessons -->
+    <section id="view-lessons" class="view-panel active">
+      <aside class="lesson-sidebar">
+        <div class="sidebar-header">
+          <h2>冒險章節目錄</h2>
+          <p>從零建立「矩陣＝空間變換」的直覺</p>
+        </div>
+        <div id="chapter-list" class="chapter-list"></div>
+
+        <div class="sidebar-pokedex-tip">
+          <img src="assets/pokemon/0001.webp" alt="妙蛙種子" class="tip-sprite" />
+          <div>
+            <strong>學習小提示</strong>
+            <p>右方畫布都能直接拖曳向量或調整滑桿！試著先觀察<span class="badge-e1">藍箭頭 e₁</span>與<span class="badge-e2">橘箭頭 e₂</span>的變化。</p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="lesson-content-area">
+        <div id="lesson-hero" class="lesson-hero"></div>
+        <div id="lesson-body" class="lesson-grid"></div>
+        <div class="lesson-footer-nav">
+          <button id="prev-chapter-btn" class="btn btn-secondary">← 上一章</button>
+          <button id="complete-chapter-btn" class="btn btn-success">✓ 標記本章已掌握</button>
+          <button id="next-chapter-btn" class="btn btn-primary">下一章 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: Free Sandbox -->
+    <section id="view-sandbox" class="view-panel">
+      <div class="sandbox-layout">
+        <div class="card sandbox-controls">
+          <div class="card-title-row">
+            <h2>🧪 自由矩陣變換沙盒</h2>
+            <button id="sb-reset-btn" class="btn btn-sm btn-secondary">重設為單位矩陣 I</button>
+          </div>
+          <p class="muted-text">選擇一隻寶可夢夥伴，調整 2×2 矩陣或直接在右側畫布拖曳基底向量，即時觀察幾何空間如何被「線性變換」。</p>
+
+          <div class="control-group">
+            <label class="group-label">1. 選擇測試寶可夢夥伴（共 17 款素材）</label>
+            <div id="sb-pokemon-picker" class="pokemon-picker"></div>
+          </div>
+
+          <div class="control-group">
+            <label class="group-label">2. 調整標準矩陣 A = [ T(e₁)  T(e₂) ]</label>
+            <div class="matrix-editor-wrap">
+              <div class="matrix-bracket">
+                <div class="matrix-grid-2x2">
+                  <label class="mat-cell col-e1">
+                    <span>a (e₁.x)</span>
+                    <input id="sb-a" type="number" step="0.1" value="1" />
+                  </label>
+                  <label class="mat-cell col-e2">
+                    <span>b (e₂.x)</span>
+                    <input id="sb-b" type="number" step="0.1" value="0" />
+                  </label>
+                  <label class="mat-cell col-e1">
+                    <span>c (e₁.y)</span>
+                    <input id="sb-c" type="number" step="0.1" value="0" />
+                  </label>
+                  <label class="mat-cell col-e2">
+                    <span>d (e₂.y)</span>
+                    <input id="sb-d" type="number" step="0.1" value="1" />
+                  </label>
+                </div>
+              </div>
+              <div class="det-badge" id="sb-det-box">
+                <div>行列式面積倍率</div>
+                <strong id="sb-det-val">det(A) = 1.00</strong>
+                <small id="sb-rank-val">Rank = 2（保留 2D 面積）</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="group-label">3. 經典幾何變換一鍵套用</label>
+            <div class="preset-btns" id="sb-presets">
+              <button class="chip-btn" data-mat="1,0,0,1">恆等變換 I</button>
+              <button class="chip-btn" data-mat="1.6,0,0,1.6">超極巨化放大 ×1.6</button>
+              <button class="chip-btn" data-mat="0.707,-0.707,0.707,0.707">逆時針旋轉 45°</button>
+              <button class="chip-btn" data-mat="0,-1,1,0">逆時針旋轉 90°</button>
+              <button class="chip-btn" data-mat="-1,0,0,1">Y 軸鏡射</button>
+              <button class="chip-btn" data-mat="0,1,1,0">沿 y=x 鏡射</button>
+              <button class="chip-btn" data-mat="1,0.8,0,1">水平錯切 (Shear)</button>
+              <button class="chip-btn" data-mat="1,0,0,0">X 軸投影 (壓扁!)</button>
+              <button class="chip-btn" data-mat="1,1,0.5,0.5">奇異矩陣 (Rank 1)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="group-label">4. 旋轉角度即時測試：<span id="sb-angle-label">0°</span></label>
+            <input id="sb-angle-slider" type="range" min="-180" max="180" step="5" value="0" class="full-range" />
+          </div>
+
+          <div class="control-group">
+            <label class="group-label">5. 追蹤測試向量 v（紫點）</label>
+            <div class="vec-inputs">
+              <label>vₓ = <input id="sb-vx" type="number" step="0.5" value="2" /></label>
+              <label>vᵧ = <input id="sb-vy" type="number" step="0.5" value="1" /></label>
+            </div>
+            <div id="sb-calc-box" class="calc-box"></div>
+          </div>
+
+          <div class="sandbox-toggles">
+            <label class="toggle-check"><input type="checkbox" id="sb-show-grid" checked /> 顯示變形網格</label>
+            <label class="toggle-check"><input type="checkbox" id="sb-show-sprite" checked /> 顯示寶可夢同步變形</label>
+            <label class="toggle-check"><input type="checkbox" id="sb-show-eigen" /> 偵測特徵向量方向</label>
+            <button id="sb-animate-btn" class="btn btn-primary btn-sm">▶ 播放變換動畫</button>
+          </div>
+        </div>
+
+        <div class="card sandbox-stage">
+          <div class="stage-toolbar">
+            <span>互動座標畫布（可直接拖曳 <strong class="txt-e1">e₁</strong>、<strong class="txt-e2">e₂</strong> 或 <strong class="txt-v">v</strong> 的端點）</span>
+            <span id="sb-hover-coords" class="coords-pill">座標: (0.0, 0.0)</span>
+          </div>
+          <canvas id="sandbox-canvas" width="700" height="560"></canvas>
+          <div class="canvas-legend">
+            <span><i class="dot dot-e1"></i> T(e₁) 第一行</span>
+            <span><i class="dot dot-e2"></i> T(e₂) 第二行</span>
+            <span><i class="dot dot-v-in"></i> 原向量 v</span>
+            <span><i class="dot dot-v-out"></i> 變換後 T(v) = Av</span>
+            <span><i class="dot dot-area"></i> 單位正方形像 (面積 = |det|)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 3: Quiz Arena -->
+    <section id="view-quiz" class="view-panel">
+      <div class="quiz-container">
+        <div class="card quiz-header-card">
+          <div>
+            <h2>🏆 寶可夢線性代數道館挑戰</h2>
+            <p>融合 AP Precalculus（Varsity Tutors）考題與 5 篇教材核心觀念，共 8 道互動關卡！</p>
+          </div>
+          <div class="quiz-score-box">
+            <span id="quiz-score-badge">得分：0 / 8</span>
+            <button id="quiz-restart-btn" class="btn btn-secondary btn-sm">重新挑戰</button>
+          </div>
+        </div>
+
+        <div id="quiz-progress-dots" class="quiz-dots"></div>
+        <div id="quiz-card-area" class="card quiz-main-card"></div>
+      </div>
+    </section>
+
+    <!-- View 4: 5 Reference Sources -->
+    <section id="view-sources" class="view-panel">
+      <div class="sources-container">
+        <div class="card">
+          <h2>📚 教材參考來源總覽與知識地圖</h2>
+          <p class="muted-text">本互動教材整合以下 5 篇參考資料的精華觀點，並以寶可夢角色與即時互動視覺化改編為適合初學者的學習路徑：</p>
+          <div id="sources-grid" class="sources-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script defer src="pokemon-data.js"></script>
+  <script defer src="canvas-lab.js"></script>
+  <script defer src="chapters.js"></script>
+  <script defer src="quiz.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
