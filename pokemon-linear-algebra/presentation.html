@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣課堂風簡報｜線性變換與矩陣：寶可夢完全攻略</title>
+  <link rel="stylesheet" href="presentation.css" />
+</head>
+<body class="deck-body">
+  <!-- Top Presenter HUD -->
+  <header class="deck-hud">
+    <div class="hud-left">
+      <span class="hud-stamp">黑板簡報版</span>
+      <span class="hud-title">線性變換與矩陣 × 寶可夢貼圖教學簡報</span>
+    </div>
+    <div class="hud-center">
+      <button id="prev-slide-btn" class="hud-btn" title="上一頁 (←)">◀ 上一頁</button>
+      <span id="slide-counter" class="slide-counter">01 / 12</span>
+      <button id="next-slide-btn" class="hud-btn hud-btn-primary" title="下一頁 (→ / Space)">下一頁 ▶</button>
+    </div>
+    <div class="hud-right">
+      <button id="toggle-grid-overview" class="hud-btn" title="投影片總覽 (G)">🗂 總覽</button>
+      <button id="toggle-fullscreen" class="hud-btn" title="全螢幕簡報 (F)">⛶ 全螢幕</button>
+      <a href="index.html" class="hud-btn hud-link">🧪 完整互動教材</a>
+    </div>
+  </header>
+
+  <!-- Main 16:9 Stage Viewport -->
+  <main class="stage-viewport">
+    <div id="slide-stage" class="slide-stage">
+
+      <!-- SLIDE 1: 台灣黑板封面 -->
+      <section class="slide theme-blackboard active" data-title="封面｜寶可夢線性變換攻略">
+        <div class="blackboard-tray"></div>
+        <div class="cover-layout">
+          <div class="cover-text">
+            <div class="tw-badge-row">
+              <span class="tw-chalk-tag">⚡ 高中數學 × 大學線代銜接</span>
+              <span class="tw-red-stamp">必考滿分攻略</span>
+            </div>
+            <h1 class="chalk-title">
+              線性變換與矩陣<br/>
+              <span class="chalk-yellow">Linear Transformations &amp; Matrices</span>
+            </h1>
+            <p class="chalk-subtitle">
+              各位同學看過來～不要再死背矩陣乘法了！<br/>
+              用 <strong>寶可夢貼圖</strong> ＋ <strong>現場互動黑板</strong>，一次看懂空間怎麼扭轉！
+            </p>
+            <div class="cover-meta-notes">
+              <div class="sticky-note sticky-yellow tilt-left">
+                <strong>📌 老師畫重點</strong>
+                <p>統整 5 篇國內外精華教材：<br/>定義 → 基底矩陣 → 幾何 → 核空間</p>
+              </div>
+              <div class="sticky-note sticky-pink tilt-right">
+                <strong>🎮 操作提示</strong>
+                <p>按鍵盤 <code>←</code> <code>→</code> 換頁<br/>部分頁面可直接拖曳畫布喔！</p>
+              </div>
+            </div>
+          </div>
+          <div class="cover-stickers">
+            <div class="sticker-card tilt-ccw-sm">
+              <img src="assets/pokemon/0004.webp" alt="小火龍" />
+              <div class="speech-bubble">原點不能跑掉喔！</div>
+            </div>
+            <div class="sticker-card tilt-cw-sm">
+              <img src="assets/pokemon/0001.webp" alt="妙蛙種子" />
+              <div class="speech-bubble">看我的兩個基底！</div>
+            </div>
+            <div class="sticker-card tilt-ccw-md">
+              <img src="assets/pokemon/0146.webp" alt="火焰鳥" />
+              <div class="speech-bubble">旋轉矩陣發動！</div>
+            </div>
+            <div class="sticker-card tilt-cw-md">
+              <img src="assets/pokemon/0150.webp" alt="超夢" />
+              <div class="speech-bubble">降維壓縮 Kernel！</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: 5篇教材學習地圖 (台灣方眼筆記紙風) -->
+      <section class="slide theme-gridpaper" data-title="學習地圖｜5篇精華總整理">
+        <div class="slide-header">
+          <span class="pill-tag pill-blue">📚 教材總覽</span>
+          <h2>這份簡報怎麼帶你學？5 篇經典教材一次收服！</h2>
+        </div>
+        <div class="roadmap-grid">
+          <div class="note-card">
+            <img src="assets/pokemon/0004-1.webp" alt="小火龍" class="sticker-inline" />
+            <div class="note-num">01｜Bosh Kuo (Ch2-7)</div>
+            <h3>線性變換的規矩</h3>
+            <p>搞懂函數、定義域/值域，與超好用排雷口訣：<strong>「線性必過原點」</strong>！</p>
+          </div>
+          <div class="note-card">
+            <img src="assets/pokemon/0002.webp" alt="妙蛙草" class="sticker-inline" />
+            <div class="note-num">02｜Matthew Bernstein</div>
+            <h3>標準矩陣的藍圖</h3>
+            <p>只要追蹤 <strong>e₁, e₂</strong> 兩個基底向量去哪裡，就能拼出唯一矩陣 A。</p>
+          </div>
+          <div class="note-card">
+            <img src="assets/pokemon/0145.webp" alt="閃電鳥" class="sticker-inline" />
+            <div class="note-num">03｜Uedu 優物理</div>
+            <h3>物理視角與幾何旋轉</h3>
+            <p>旋轉、縮放、換基座標轉換，還有方向不變的<strong>特徵向量</strong>！</p>
+          </div>
+          <div class="note-card">
+            <img src="assets/pokemon/0150.webp" alt="超夢" class="sticker-inline" />
+            <div class="note-num">04｜Scribd 講義</div>
+            <h3>核空間 Kernel 與值域</h3>
+            <p>當矩陣把 2D 壓扁成線，哪些向量會掉進原點？一秒看懂降維。</p>
+          </div>
+          <div class="note-card note-card-wide">
+            <img src="assets/pokemon/0006-3.webp" alt="超極巨化噴火龍" class="sticker-inline" />
+            <div>
+              <div class="note-num">05｜Varsity Tutors AP Precalculus</div>
+              <h3>2×n 多點圖形變換 ＋ 段考題型實戰</h3>
+              <p>用一個 2×2 矩陣同時變形一整張圖的頂點，並用隨堂快問快答驗收成果！</p>
+            </div>
+            <span class="tw-red-stamp small-stamp">段考超常考</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 矩陣就是一台變換機器 -->
+      <section class="slide theme-gridpaper" data-title="觀念一｜矩陣＝向量變換機器">
+        <div class="slide-header">
+          <span class="pill-tag pill-red">🔥 觀念起手式</span>
+          <h2>忘掉數字表格！把矩陣想成「寶可夢變換機器」</h2>
+        </div>
+        <div class="two-col-slide">
+          <div class="machine-box">
+            <div class="machine-flow">
+              <div class="flow-node">
+                <img src="assets/pokemon/0004.webp" alt="小火龍" class="sticker-sm" />
+                <div class="flow-label">輸入向量 <strong>v</strong><br/><code>[ x, y ]ᵀ</code></div>
+                <span class="micro-note">定義域 Domain</span>
+              </div>
+              <div class="flow-arrow">➜</div>
+              <div class="flow-machine">
+                <div class="machine-title">⚙️ 變換機器 T(v) = Av</div>
+                <div class="big-mat">
+                  <span>[</span>
+                  <div class="big-mat-grid">
+                    <b class="c-e1">a</b><b class="c-e2">b</b>
+                    <b class="c-e1">c</b><b class="c-e2">d</b>
+                  </div>
+                  <span>]</span>
+                </div>
+                <small>吃進 1 個向量，吐出 1 個新向量</small>
+              </div>
+              <div class="flow-arrow">➜</div>
+              <div class="flow-node">
+                <img src="assets/pokemon/0005.webp" alt="火恐龍" class="sticker-sm" />
+                <div class="flow-label">輸出向量 <strong>T(v)</strong><br/><code>[ ax+by, cx+dy ]ᵀ</code></div>
+                <span class="micro-note">值域 Range / Image</span>
+              </div>
+            </div>
+            <div class="callout-tw">
+              <strong>📝 台式課堂筆記（Bosh Kuo Ch2-7）：</strong><br/>
+              ・當輸入和輸出在同一個空間（例如都在平面 ℝ²），這個變換又稱為 <strong>運算子 (Operator)</strong>。<br/>
+              ・<strong>對應域 (Codomain)</strong> 是輸出住的房間（整個 ℝ²），<strong>值域 (Image)</strong> 則是機器真正踩得到的地板！
+            </div>
+          </div>
+          <div class="sticker-sidebar">
+            <div class="sticker-card tilt-cw-sm">
+              <img src="assets/pokemon/0006.webp" alt="噴火龍" />
+              <div class="speech-bubble">
+                老師說：以前矩陣是拿來解聯立方程式，現在它是一台會「移動空間」的機器！
+              </div>
+            </div>
+            <div class="sticky-note sticky-yellow">
+              <strong>💡 初學者常見誤會</strong>
+              <p>線性變換「不會」憑空生出新維度，只是把原本空間裡的點重新排列、伸縮或旋轉。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: 線性兩大守則 + 互動檢驗機 -->
+      <section class="slide theme-blackboard" data-title="觀念二｜線性必過原點（互動）">
+        <div class="slide-header light-header">
+          <span class="pill-tag pill-gold">⚠️ 必考排雷區</span>
+          <h2>什麼才算「線性」？記住：<span class="chalk-yellow">線性必過原點！</span></h2>
+        </div>
+        <div class="slide-interactive-split">
+          <div class="chalk-panel">
+            <div class="rule-card">
+              <div class="rule-badge">守則 ① 加法保持性</div>
+              <div class="chalk-formula">T(u + v) = T(u) + T(v)</div>
+              <p>先相加再變換 ＝ 先各自變換再相加（黃色圈圈要跟粉紅箭頭重合！）</p>
+            </div>
+            <div class="rule-card">
+              <div class="rule-badge">守則 ② 純量乘法保持性</div>
+              <div class="chalk-formula">T(c · u) = c · T(u)</div>
+              <p>向量拉長 2 倍，變換後的結果也剛好拉長 2 倍。</p>
+            </div>
+            <div class="rule-alert">
+              <strong>🚨 段考秒殺口訣（Bosh / Varsity Tutors）：</strong><br/>
+              只要代入 <strong>(0, 0)</strong> 發現 <strong>T(0) ≠ 0</strong>（例如平移 <code>x + 1.5</code>），或看到 <code>x²</code>、<code>sin(x)</code>，<strong>直接判出局！不是線性變換！</strong>
+            </div>
+            <div class="slide-btn-group" id="s4-rule-btns">
+              <button class="slide-chip active" data-rule="scale">✅ 合法伸縮 (1.5x, 0.8y)</button>
+              <button class="slide-chip" data-rule="shift">❌ 平移陷阱 (x+1.5, y+0.6)</button>
+              <button class="slide-chip" data-rule="bend">❌ 彎曲陷阱 (x+0.25y², y)</button>
+            </div>
+            <div id="s4-status" class="slide-status-box"></div>
+          </div>
+          <div class="canvas-stage-box">
+            <canvas id="slide4-canvas" width="520" height="390"></canvas>
+            <div class="sticker-corner">
+              <img src="assets/pokemon/0005-1.webp" alt="火恐龍" />
+              <span>看！直線變彎就出局！</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: 標準基底的秘密 -->
+      <section class="slide theme-gridpaper" data-title="核心定理｜只要看兩個基底">
+        <div class="slide-header">
+          <span class="pill-tag pill-green">🌱 核心觀念</span>
+          <h2>為什麼 4 個數字就能掌控全宇宙？因為有「標準基底」！</h2>
+        </div>
+        <div class="two-col-slide">
+          <div class="concept-stack">
+            <div class="paper-box">
+              <h3>Step 1：任何向量都是這兩根積木拼出來的</h3>
+              <p>不管小智站在哪裡，座標 <code>(x, y)</code> 都能寫成：</p>
+              <div class="big-eq">
+                [ x, y ]ᵀ = x · <span class="c-e1">[ 1, 0 ]ᵀ</span> + y · <span class="c-e2">[ 0, 1 ]ᵀ</span>
+              </div>
+              <p><span class="c-e1">■ 藍色 e₁ = (1,0)</span> 往右 1 格 ｜ <span class="c-e2">■ 橘色 e₂ = (0,1)</span> 往上 1 格</p>
+            </div>
+            <div class="paper-box highlight-box">
+              <h3>Step 2：只要追蹤 e₁ 和 e₂ 飛去哪裡！</h3>
+              <p>Matthew Bernstein 的關鍵推導：因為線性變換保持加法與倍數，所以：</p>
+              <div class="big-eq">
+                T([ x, y ]ᵀ) = x · <span class="c-e1">T(e₁)</span> + y · <span class="c-e2">T(e₂)</span>
+              </div>
+              <p>👉 <strong>把 <span class="c-e1">T(e₁)</span> 直直寫進第一行，把 <span class="c-e2">T(e₂)</span> 直直寫進第二行</strong>，標準矩陣就誕生了！</p>
+            </div>
+          </div>
+          <div class="sticker-sidebar">
+            <div class="sticker-card tilt-ccw-sm">
+              <img src="assets/pokemon/0001.webp" alt="妙蛙種子" />
+              <div class="speech-bubble">第一行是我 <span class="c-e1">T(e₁)</span>！</div>
+            </div>
+            <div class="sticker-card tilt-cw-sm">
+              <img src="assets/pokemon/0003.webp" alt="妙蛙花" />
+              <div class="speech-bubble">第二行是我 <span class="c-e2">T(e₂)</span>！合體變成 2×2 標準矩陣！</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: 互動黑板 - 拖曳基底拼出矩陣 -->
+      <section class="slide theme-blackboard" data-title="互動實驗｜拖曳基底拼出矩陣">
+        <div class="slide-header light-header">
+          <span class="pill-tag pill-blue">🖐️ 現場實作黑板</span>
+          <h2>動手拖曳藍點 <span class="c-e1-light">e₁</span> 與橘點 <span class="c-e2-light">e₂</span>，直接拼出矩陣！</h2>
+        </div>
+        <div class="slide-interactive-split">
+          <div class="chalk-panel">
+            <div class="live-matrix-board">
+              <div class="board-label">即時標準矩陣 A = [ T(e₁)  T(e₂) ]</div>
+              <div id="s6-matrix-display" class="board-matrix-vals"></div>
+            </div>
+            <div id="s6-vec-calc" class="chalk-calc-box"></div>
+            <div class="slide-btn-group">
+              <button class="slide-chip" id="s6-btn-id">重設單位矩陣</button>
+              <button class="slide-chip" id="s6-btn-reflect">Bernstein y=x 鏡射</button>
+              <button class="slide-chip" id="s6-btn-vt">AP Precalc 例題</button>
+            </div>
+            <div class="sticky-note sticky-yellow" style="margin-top:8px;">
+              <strong>👩‍🏫 老師提醒</strong>
+              <p>矩陣的「行 (Column)」對應基底去哪裡！千萬不要把橫的「列 (Row)」搞反囉！</p>
+            </div>
+          </div>
+          <div class="canvas-stage-box">
+            <canvas id="slide6-canvas" width="520" height="390"></canvas>
+            <div class="sticker-corner">
+              <img src="assets/pokemon/0002.webp" alt="妙蛙草" />
+              <span>拖動藍圈/橘圈試試！</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: 五大幾何招式 + 互動旋轉縮放 -->
+      <section class="slide theme-gridpaper" data-title="招式圖鑑｜五大幾何變換（互動）">
+        <div class="slide-header">
+          <span class="pill-tag pill-gold">🦅 三聖鳥圖鑑</span>
+          <h2>五大幾何變換招式表 ＋ 2×n 整張圖片同步變形！</h2>
+        </div>
+        <div class="slide-interactive-split">
+          <div class="moves-list">
+            <div class="move-item">
+              <img src="assets/pokemon/0006-3.webp" alt="超極巨化噴火龍" class="sticker-xs" />
+              <div><strong>縮放 Scaling</strong>：<code>[ kₓ 0 ; 0 kᵧ ]</code>（面積 × |kₓ·kᵧ|）</div>
+            </div>
+            <div class="move-item">
+              <img src="assets/pokemon/0146.webp" alt="火焰鳥" class="sticker-xs" />
+              <div><strong>旋轉 Rotation</strong>：<code>[ cosθ -sinθ ; sinθ cosθ ]</code></div>
+            </div>
+            <div class="move-item">
+              <img src="assets/pokemon/0144.webp" alt="急凍鳥" class="sticker-xs" />
+              <div><strong>鏡射 Reflection</strong>：Y軸 <code>[-1 0; 0 1]</code> / y=x <code>[0 1; 1 0]</code></div>
+            </div>
+            <div class="move-item">
+              <img src="assets/pokemon/0145.webp" alt="閃電鳥" class="sticker-xs" />
+              <div><strong>錯切 Shear</strong>：<code>[ 1 k ; 0 1 ]</code>（頂端平行推斜）</div>
+            </div>
+            <div class="slide-btn-group" id="s7-presets">
+              <button class="slide-chip active" data-sprite="assets/pokemon/0006-3.webp" data-mat="1.5,0,0,1.5">🔥 放大 1.5×</button>
+              <button class="slide-chip" data-sprite="assets/pokemon/0146.webp" data-mat="0.707,-0.707,0.707,0.707">☀️ 旋轉 45°</button>
+              <button class="slide-chip" data-sprite="assets/pokemon/0144.webp" data-mat="-1,0,0,1">❄️ 鏡射翻轉</button>
+              <button class="slide-chip" data-sprite="assets/pokemon/0145.webp" data-mat="1,0.9,0,1">⚡ 錯切衝刺</button>
+            </div>
+            <div class="slider-row">
+              <label>角度轉盤 θ = <strong id="s7-deg">0°</strong></label>
+              <input id="s7-angle" type="range" min="-180" max="180" step="5" value="0" />
+            </div>
+            <div id="s7-det-info" class="callout-tw" style="padding:8px 12px; font-size:0.84rem;"></div>
+          </div>
+          <div class="canvas-stage-box">
+            <canvas id="slide7-canvas" width="520" height="390"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: 降維打擊！Kernel 與 Range -->
+      <section class="slide theme-blackboard" data-title="進階重點｜核空間與降維打擊">
+        <div class="slide-header light-header">
+          <span class="pill-tag pill-red">🕳️ 超夢念力壓縮</span>
+          <h2>降維打擊！什麼是核空間 (Kernel) 與值域 (Range)？</h2>
+        </div>
+        <div class="slide-interactive-split">
+          <div class="chalk-panel">
+            <div class="rule-card">
+              <div class="rule-badge">值域 Range / Image</div>
+              <p>所有輸出能到達的空間（行空間）。當兩個行向量<strong>平行</strong>時，整個 2D 平面會被壓扁成 <strong>1 條線</strong>！</p>
+            </div>
+            <div class="rule-card">
+              <div class="rule-badge">核空間 Kernel：Av = 0</div>
+              <p>被壓扁後<strong>全部跌進原點 (0,0)</strong> 的輸入向量集合！</p>
+              <p style="color:#fda4af;">💡 <strong>Rank + Nullity = 2</strong>（留下維度 + 壓扁維度 = 原維度）</p>
+            </div>
+            <div class="slide-btn-group" id="s8-modes">
+              <button class="slide-chip active" data-mode="rank2">Rank 2｜完整 2D (det≠0)</button>
+              <button class="slide-chip" data-mode="rank1">Rank 1｜壓成 1D 線 (紅虛線為 Kernel)</button>
+              <button class="slide-chip" data-mode="rank0">Rank 0｜全部吸進原點</button>
+            </div>
+            <div id="s8-status" class="slide-status-box"></div>
+          </div>
+          <div class="canvas-stage-box">
+            <canvas id="slide8-canvas" width="520" height="390"></canvas>
+            <div class="sticker-corner">
+              <img src="assets/pokemon/0150.webp" alt="超夢" />
+              <span>紅線上的點全歸零！</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: 特徵向量與換基 -->
+      <section class="slide theme-gridpaper" data-title="物理彩蛋｜特徵向量與換基">
+        <div class="slide-header">
+          <span class="pill-tag pill-purple">🧭 Uedu 物理視角</span>
+          <h2>大洗牌中不動如山：特徵向量 (Eigenvectors) 與換基</h2>
+        </div>
+        <div class="slide-interactive-split">
+          <div class="concept-stack">
+            <div class="paper-box">
+              <h3>什麼是特徵向量？<code>A v = λ v</code></h3>
+              <p>大部分向量經過矩陣變換後都會歪掉，只有落在<strong>金色特徵軸</strong>上的向量，<strong>方向完全不偏、只做純伸縮（倍率 λ）</strong>！</p>
+            </div>
+            <div class="paper-box">
+              <h3>換個角度看世界：換基 (Change of Basis)</h3>
+              <p>超級超夢 X 與 Y 代表兩套不同座標軸：如果我們改用「特徵向量」當新座標軸，複雜變換就會變回單純的伸縮！</p>
+            </div>
+            <div class="slide-btn-group" id="s9-presets">
+              <button class="slide-chip active" data-mat="1.5,0.6,0.6,1.5">雙特徵軸 (對稱矩陣)</button>
+              <button class="slide-chip" data-mat="1,1,0,1">只剩 1 條特徵軸 (錯切)</button>
+              <button class="slide-chip" data-mat="0.6,-0.8,0.8,0.6">0 條實特徵軸 (旋轉)</button>
+            </div>
+            <div class="sticker-row-pair">
+              <div class="sticker-mini">
+                <img src="assets/pokemon/0150-X.webp" alt="超級超夢X" />
+                <span>特徵軸方向 1</span>
+              </div>
+              <div class="sticker-mini">
+                <img src="assets/pokemon/0150-Y.webp" alt="超級超夢Y" />
+                <span>特徵軸方向 2</span>
+              </div>
+            </div>
+          </div>
+          <div class="canvas-stage-box">
+            <canvas id="slide9-canvas" width="520" height="390"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: 段考必考計算實戰 -->
+      <section class="slide theme-gridpaper" data-title="實戰拆解｜段考計算兩大題型">
+        <div class="slide-header">
+          <span class="pill-tag pill-red">✍️ 段考手算實戰</span>
+          <h2>考試最常考這兩種計算：跟著步驟算就拿滿分！</h2>
+        </div>
+        <div class="exam-two-col">
+          <div class="paper-box exam-card">
+            <div class="exam-head">
+              <span class="tw-red-stamp small-stamp">必考題型 1</span>
+              <h3>給矩陣 A 與向量 v，求輸出 Av</h3>
+            </div>
+            <p><strong>題目：</strong>已知 A = <code>[ 1  2 ; 0  1 ]</code>，向量 v = <code>[ 3, -2 ]ᵀ</code>，求 T(v) = Av。</p>
+            <div class="step-calc">
+              <div><strong>直覺基底法：</strong></div>
+              <div>= 3 · <span class="c-e1">[ 1, 0 ]ᵀ</span> + (-2) · <span class="c-e2">[ 2, 1 ]ᵀ</span></div>
+              <div>= [ 3, 0 ]ᵀ + [ -4, -2 ]ᵀ</div>
+              <div class="ans-highlight">= [ -1, -2 ]ᵀ ✓</div>
+            </div>
+            <img src="assets/pokemon/0006-1.webp" alt="超級噴火龍X" class="exam-sticker" />
+          </div>
+
+          <div class="paper-box exam-card">
+            <div class="exam-head">
+              <span class="tw-red-stamp small-stamp">必考題型 2</span>
+              <h3>用 2×n 矩陣一次變形單位正方形</h3>
+            </div>
+            <p><strong>題目：</strong>矩陣 B = <code>[ 2  0 ; 0  3 ]</code> 作用在單位正方形上，面積變幾倍？</p>
+            <div class="step-calc">
+              <div><strong>幾何口訣法：</strong></div>
+              <div>・e₁=(1,0) 變 (2,0) → 寬變 <strong>2 倍</strong></div>
+              <div>・e₂=(0,1) 變 (0,3) → 高變 <strong>3 倍</strong></div>
+              <div class="ans-highlight">・面積倍率 = |det(B)| = 2 × 3 = 6 倍 ✓</div>
+            </div>
+            <img src="assets/pokemon/0006-2.webp" alt="超級噴火龍Y" class="exam-sticker" />
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: 隨堂小考 (直接在簡報內點擊作答) -->
+      <section class="slide theme-blackboard" data-title="隨堂小考｜寶可夢快問快答">
+        <div class="slide-header light-header">
+          <span class="pill-tag pill-gold">🏆 隨堂驗收</span>
+          <h2>同學別滑手機～現場來個 3 題快問快答！</h2>
+        </div>
+        <div class="slide-quiz-grid" id="slide11-quiz">
+          <div class="sq-card" data-ans="2">
+            <div class="sq-top">
+              <img src="assets/pokemon/0004.webp" alt="小火龍" />
+              <strong>Q1. 哪一個是線性變換？</strong>
+            </div>
+            <button class="sq-opt" data-i="0">A. (x + 2, y)</button>
+            <button class="sq-opt" data-i="1">B. (x², 3y)</button>
+            <button class="sq-opt" data-i="2">C. (2x - y, x + 4y)</button>
+            <div class="sq-fb" data-explain="線性必過原點且無次方項，只有 C 符合！"></div>
+          </div>
+
+          <div class="sq-card" data-ans="1">
+            <div class="sq-top">
+              <img src="assets/pokemon/0001.webp" alt="妙蛙種子" />
+              <strong>Q2. T(e₁)=[-2,5]ᵀ, T(e₂)=[4,-1]ᵀ，標準矩陣是？</strong>
+            </div>
+            <button class="sq-opt" data-i="0">A. [ -2  5 ; 4 -1 ]</button>
+            <button class="sq-opt" data-i="1">B. [ -2  4 ; 5 -1 ]</button>
+            <button class="sq-opt" data-i="2">C. [  4 -2 ; -1 5 ]</button>
+            <div class="sq-fb" data-explain="T(e₁) 放第一行、T(e₂) 放第二行，直直放！"></div>
+          </div>
+
+          <div class="sq-card" data-ans="0">
+            <div class="sq-top">
+              <img src="assets/pokemon/0144.webp" alt="急凍鳥" />
+              <strong>Q3. 矩陣 [ 0 1 ; 1 0 ] 的幾何意義是？</strong>
+            </div>
+            <button class="sq-opt" data-i="0">A. 沿著 y = x 鏡射</button>
+            <button class="sq-opt" data-i="1">B. 逆時針旋轉 90°</button>
+            <button class="sq-opt" data-i="2">C. 壓扁到 X 軸</button>
+            <div class="sq-fb" data-explain="把 (x,y) 變成 (y,x)，正是沿 y=x 鏡射！"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: 考前 1 分鐘小抄 & 結尾 -->
+      <section class="slide theme-gridpaper" data-title="總結小抄｜考前 1 分鐘必看">
+        <div class="slide-header">
+          <span class="pill-tag pill-green">🎒 帶走重點</span>
+          <h2>恭喜收服線性變換！考前 1 分鐘黃金小抄卡</h2>
+        </div>
+        <div class="summary-cheat-grid">
+          <div class="cheat-box">
+            <h3>✅ 四句口訣帶著走</h3>
+            <ol>
+              <li><strong>線性必過原點</strong>：沒過 (0,0) 或出現 x²、sin(x) 就不是線性。</li>
+              <li><strong>兩行定江山</strong>：第一行是 T(e₁)，第二行是 T(e₂)。</li>
+              <li><strong>行列式看面積</strong>：|det(A)| 是面積倍率；為 0 就代表被壓扁！</li>
+              <li><strong>Kernel 是消失的點</strong>：所有被壓進原點 Av = 0 的向量。</li>
+            </ol>
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="index.html" class="hud-btn hud-btn-primary" style="text-decoration:none;">🧪 前往完整互動教科書 &amp; 8題道館測驗</a>
+            </div>
+          </div>
+          <div class="cheat-sources">
+            <h3>📚 5 篇參考文章來源</h3>
+            <ul>
+              <li><a href="https://notes.boshkuo.com/docs/Linear-Algebra/Chapter2/linear-transformations-and-matrices" target="_blank" rel="noopener">Bosh Kuo — Ch2-7 線性變換與矩陣</a></li>
+              <li><a href="https://uedu.tw/physics/a/matrices-linear-transformations" target="_blank" rel="noopener">Uedu 優物理 — 旋轉、張量與座標轉換</a></li>
+              <li><a href="https://mbernste.github.io/posts/matrices_linear_transformations/" target="_blank" rel="noopener">Matthew N. Bernstein — Matrices characterize linear transformations</a></li>
+              <li><a href="https://www.scribd.com/document/296020907/Linear-Transformations-and-Matrices" target="_blank" rel="noopener">Scribd #296020907 — Linear Transformations and Matrices</a></li>
+              <li><a href="https://www.varsitytutors.com/learner/subjects/ap-precalculus/quiz/linear-transformations-and-matrices" target="_blank" rel="noopener">Varsity Tutors — AP Precalculus Topic 4.12</a></li>
+            </ul>
+            <div class="sticker-parade">
+              <img src="assets/pokemon/0001.webp" alt="妙蛙種子" />
+              <img src="assets/pokemon/0004.webp" alt="小火龍" />
+              <img src="assets/pokemon/0006-3.webp" alt="超極巨化噴火龍" />
+              <img src="assets/pokemon/0144.webp" alt="急凍鳥" />
+              <img src="assets/pokemon/0145.webp" alt="閃電鳥" />
+              <img src="assets/pokemon/0146.webp" alt="火焰鳥" />
+              <img src="assets/pokemon/0150.webp" alt="超夢" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Bottom Thumbnail Strip -->
+  <footer class="thumb-strip" id="thumb-strip" aria-label="投影片快速切換"></footer>
+
+  <!-- Grid Overview Modal -->
+  <div id="overview-modal" class="overview-modal hidden">
+    <div class="overview-inner">
+      <div class="overview-top">
+        <h2>🗂 投影片總覽（點擊跳轉）</h2>
+        <button id="close-overview" class="hud-btn">✕ 關閉</button>
+      </div>
+      <div id="overview-grid" class="overview-grid"></div>
+    </div>
+  </div>
+
+  <script defer src="canvas-lab.js"></script>
+  <script defer src="presentation.js"></script>
+</body>
+</html>
